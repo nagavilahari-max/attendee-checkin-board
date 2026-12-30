@@ -1,0 +1,16 @@
+export function filterAttendees(rows, { query = "", status = "all" }) {
+  const q = query.trim().toLowerCase();
+
+  return rows.filter((row) => {
+    const matchesStatus = status === "all" || row.status === status;
+    if (!matchesStatus) return false;
+
+    if (!q) return true;
+    const hay = `${row.name} ${row.email} ${row.track}`.toLowerCase();
+    return hay.includes(q);
+  });
+}
+
+export function normalizeEmail(value) {
+  return value.trim().toLowerCase();
+}
