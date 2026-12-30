@@ -1,0 +1,19 @@
+# Attendee Check-In Board
+
+Small React + JavaScript UI for managing event check-ins, filtering attendees by track or status, and validating basic email input.
+
+## Run locally
+
+npm install
+npm run dev
+
+## Run tests and build
+
+npm test
+npm run build
+
+## Notes & trade-offs
+
+- Data persists in `localStorage` with `try/catch` guards so restricted browsers still render seed rows.
+- No backend, authentication, or PII encryption is included yet; treat sample records as local demo data.
+- Filtering and email normalization are split into `src/utils/filterAttendees.js` so they can be unit-tested without mounting the DOM.
